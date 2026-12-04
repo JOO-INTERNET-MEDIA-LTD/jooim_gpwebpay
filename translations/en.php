@@ -2,8 +2,8 @@
 
 global $_MODULE;
 $_MODULE = array();
-$_MODULE['<{jooim_gpwebpay}prestashop>jooim_gpwebpay_062dc2c17aa42ffe1ea5e5babdc0992f'] = 'GP webpay Payment Gateway';
-$_MODULE['<{jooim_gpwebpay}prestashop>jooim_gpwebpay_b2f8054efbb359242e74d7657875666d'] = 'Accept card payments via GP webpay / ČSOB with repeat payment, logging and refund support.';
+$_MODULE['<{jooim_gpwebpay}prestashop>jooim_gpwebpay_b57dc5075600e38e61e281b47a9116b9'] = 'Card Payments';
+$_MODULE['<{jooim_gpwebpay}prestashop>jooim_gpwebpay_cbf8a28c96afbd778d4ed00a7d4354be'] = 'Accept card payments through GP webpay and manage payment retries and refunds.';
 $_MODULE['<{jooim_gpwebpay}prestashop>jooim_gpwebpay_ed65ec4a84166b8a25dc930161c39959'] = 'Pay by card via GP webpay / ČSOB';
 $_MODULE['<{jooim_gpwebpay}prestashop>jooim_gpwebpay_b0de4395705086035fb435a85188180b'] = 'You will be redirected to the secure GP webpay payment gateway.';
 $_MODULE['<{jooim_gpwebpay}prestashop>jooim_gpwebpay_f7266ba0eb429463c24906863d97f74d'] = 'Joobox support for this module';

@@ -2,8 +2,8 @@
 
 global $_MODULE;
 $_MODULE = array();
-$_MODULE['<{jooim_gpwebpay}prestashop>jooim_gpwebpay_062dc2c17aa42ffe1ea5e5babdc0992f'] = 'Platobná brána GP webpay';
-$_MODULE['<{jooim_gpwebpay}prestashop>jooim_gpwebpay_b2f8054efbb359242e74d7657875666d'] = 'Prijímajte platby kartou cez GP webpay / ČSOB s podporou opakovania platby, logovania a refundácií.';
+$_MODULE['<{jooim_gpwebpay}prestashop>jooim_gpwebpay_b57dc5075600e38e61e281b47a9116b9'] = 'Platba kartou';
+$_MODULE['<{jooim_gpwebpay}prestashop>jooim_gpwebpay_cbf8a28c96afbd778d4ed00a7d4354be'] = 'Prijímajte platby kartou cez GP webpay a spravujte opakované pokusy o platbu a refundácie.';
 $_MODULE['<{jooim_gpwebpay}prestashop>jooim_gpwebpay_ed65ec4a84166b8a25dc930161c39959'] = 'Zaplatiť kartou cez GP webpay / ČSOB';
 $_MODULE['<{jooim_gpwebpay}prestashop>jooim_gpwebpay_b0de4395705086035fb435a85188180b'] = 'Budete presmerovaný na zabezpečenú platobnú bránu GP webpay.';
 $_MODULE['<{jooim_gpwebpay}prestashop>jooim_gpwebpay_f7266ba0eb429463c24906863d97f74d'] = 'Joobox podpora pre tento modul';

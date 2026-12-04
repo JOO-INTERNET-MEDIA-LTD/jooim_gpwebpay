@@ -8,7 +8,7 @@ use PrestaShop\PrestaShop\Core\Payment\PaymentOption;
 
 class Jooim_Gpwebpay extends PaymentModule
 {
-    const VERSION = '1.00.02';
+    const VERSION = '1.00.03';
     private $html = '';
 
     public function __construct()
@@ -21,8 +21,8 @@ class Jooim_Gpwebpay extends PaymentModule
         $this->bootstrap = true;
         $this->controllers = array('payment','validation','repeat','cron');
         parent::__construct();
-        $this->displayName = $this->l('GP webpay Payment Gateway');
-        $this->description = $this->l('Accept card payments via GP webpay / ČSOB with repeat payment, logging and refund support.');
+        $this->displayName = $this->l('Card Payments');
+        $this->description = $this->l('Accept card payments through GP webpay and manage payment retries and refunds.');
         $this->ps_versions_compliancy = array('min'=>'1.7.0.0','max'=>'9.99.99');
     }
 

@@ -1,6 +1,8 @@
-# GP webpay Payment Gateway
+# Card Payments
 
-Integrates GP webpay / ČSOB card checkout, signed payment return verification, repeat payment, reconciliation and configured refund operations.
+Accept card payments through GP webpay and manage payment retries and refunds.
+
+Integrates GP webpay card checkout, signed payment return verification, repeat payment, reconciliation and configured refund operations.
 
 | | |
 | --- | --- |
