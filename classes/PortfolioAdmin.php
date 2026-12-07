@@ -39,7 +39,7 @@ if (!class_exists('JooimPortfolioAdmin', false)) {
                     .'<div><h2>'.self::escape($module->displayName).'</h2><span class="jooim-version">v'.self::escape($module->version).'</span></div></header>'
                     .$parts[1].'</section>';
             }
-            $url = self::escape($path.'views/css/portfolio-admin.css?v=2');
+            $url = self::escape($path.'views/css/portfolio-admin.css?v=3');
             return '<link rel="stylesheet" href="'.$url.'"><div class="jooim-portfolio-admin">'.$html.'</div>';
         }
 

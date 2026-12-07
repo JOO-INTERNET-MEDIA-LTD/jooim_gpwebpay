@@ -126,3 +126,8 @@ $_MODULE['<{jooim_gpwebpay}prestashop>portfoliorelease_9000d1fb2f066e529004786b7
 $_MODULE['<{jooim_gpwebpay}prestashop>portfoliorelease_e2b8575e1fd2467e8d1ee9749a57513c'] = 'Update check';
 
 $_MODULE['<{jooim_gpwebpay}prestashop>portfoliorelease_c61908b9e3bea5d734111574ee703b46'] = 'Update check unavailable.';
+$_MODULE['<{jooim_gpwebpay}prestashop>repeat_b87f11d34b5d4905c56bbca497051aa3'] = 'Zopakovat platbu';
+$_MODULE['<{jooim_gpwebpay}prestashop>payment_return_b87f11d34b5d4905c56bbca497051aa3'] = 'Zopakovat platbu';
+$_MODULE['<{jooim_gpwebpay}prestashop>repeat_61cadd64bd28ff7fc36f29ba5352b4f6'] = 'Předchozí platba nebyla dokončena. Platbu můžete zkusit zopakovat.';
+$_MODULE['<{jooim_gpwebpay}prestashop>repeat_610f30b31463374948af6519fe16dabe'] = 'Pokračovat k platbě';
+$_MODULE['<{jooim_gpwebpay}prestashop>repeat_4152f2432a0ea67b3a9c2c16b8f670d4'] = 'Aktuální stav platby se nepodařilo zobrazit. Zkontrolujte detail objednávky nebo nás kontaktujte.';

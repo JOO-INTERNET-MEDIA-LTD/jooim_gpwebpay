@@ -1,0 +1,10 @@
+Hello,
+
+Payment for order {order_reference} could not be completed.
+Use the button below to try your payment again.
+
+Pay for your order
+{payment_link}
+
+{shop_name}
+{shop_url}

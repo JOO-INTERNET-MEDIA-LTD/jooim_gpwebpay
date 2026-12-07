@@ -1,0 +1,10 @@
+Dobrý den,
+
+Platbu za objednávku {order_reference} se nepodařilo dokončit.
+Platbu můžete zopakovat pomocí tlačítka níže.
+
+Zaplatit za objednávku
+{payment_link}
+
+{shop_name}
+{shop_url}

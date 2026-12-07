@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platba neprešla - zaplatiť za objednávku</title>
+</head>
+<body style="margin:0;padding:0;background-color:#eeeeee;color:#363a41;font-family:Arial,sans-serif;">
+  <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#eeeeee">
+    <tr>
+      <td align="center" style="padding:40px 12px 24px;">
+        <!--[if mso]><table role="presentation" width="604" align="center"><tr><td><![endif]-->
+        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff"
+               style="max-width:604px;background-color:#ffffff;border-radius:4px;box-shadow:0 20px 30px rgba(0,0,0,0.10);">
+          <tr>
+            <td align="center" style="padding:45px 24px 36px;">
+              <a href="{shop_url}" style="color:#08738b;text-decoration:none;">
+                <img src="{shop_logo}" alt="{shop_name}" width="150" border="0"
+                     style="display:block;width:150px;max-width:100%;height:auto;margin:0 auto;border:0;">
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 32px 38px;">
+              <p style="margin:0 0 20px;font-size:20px;line-height:26px;font-weight:600;">Dobrý deň,</p>
+              <p aria-hidden="true" style="width:25px;border-top:3px solid #505050;margin:0 0 28px;"></p>
+              <h1 style="margin:0 0 14px;font-size:18px;line-height:25px;font-weight:600;">Platba neprešla</h1>
+              <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td bgcolor="#fefefe" style="padding:18px 22px;border:1px solid #dfdfdf;font-size:14px;line-height:24px;">
+                    <p style="margin:0 0 8px;">Platbu za objednávku <strong>{order_reference}</strong> sa nepodarilo dokončiť.</p>
+                    <p style="margin:0 0 18px;">Platbu môžete zopakovať pomocou tlačidla nižšie.</p>
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td align="center" bgcolor="#08738b" style="border-radius:4px;">
+                          <a href="{payment_link_html}"
+                             style="display:inline-block;padding:11px 18px;border:1px solid #08738b;border-radius:4px;color:#ffffff;font-size:14px;font-weight:600;line-height:20px;text-decoration:none;">Zaplatiť za objednávku</a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+        <p style="margin:24px 0 0;font-size:14px;line-height:20px;">
+          <a href="{shop_url}" style="color:#363a41;text-decoration:underline;">{shop_name}</a>
+        </p>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

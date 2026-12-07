@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.00.04
+
+- Retry failed GP webpay payments on the original order without requiring a cart session.
+- Show a retry action on the payment error page and send a localized email with the shop logo and a payment button in Slovak, Czech and English.
+- Serialize retries, ignore stale results and suppress duplicate retry notifications.
+- Keep the file picker labels readable for both PEM key uploads in the back office.
+
 ## 1.00.02
 
 - Localized customer-facing payment status messages.
