@@ -55,3 +55,56 @@
 @media(prefers-reduced-motion:reduce){:is(.bootstrap .jooim-portfolio-admin,.jooim-portfolio-admin) .jooim-toggle-track,:is(.bootstrap .jooim-portfolio-admin,.jooim-portfolio-admin) .jooim-toggle-track:before{transition:none}}
 
 :is(.bootstrap .jooim-portfolio-admin,.jooim-portfolio-admin) .jooim-wide-field{grid-column:1/-1;max-width:680px}
+
+/* Keep the native file chooser and give its translated button room beside the file name. */
+.jooim-portfolio-admin .jooim-key-upload .form-group {
+    margin: 0;
+}
+
+.jooim-portfolio-admin .jooim-key-upload .form-group > .col-sm-6 {
+    float: none;
+    width: 100%;
+    padding: 0;
+}
+
+.jooim-portfolio-admin .jooim-key-upload .dummyfile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(50%);
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.jooim-portfolio-admin .jooim-key-upload .dummyfile::before,
+.jooim-portfolio-admin .jooim-key-upload .dummyfile::after,
+.jooim-portfolio-admin .jooim-key-upload .dummyfile > .input-group-addon {
+    display: none;
+}
+
+.jooim-portfolio-admin .jooim-key-upload .dummyfile > input[readonly] {
+    min-width: 0;
+    border-radius: 8px;
+}
+
+.jooim-portfolio-admin .jooim-key-upload .dummyfile > .input-group-btn {
+    display: block;
+    width: auto;
+}
+
+.jooim-portfolio-admin .jooim-key-upload .dummyfile .input-group-btn > .btn {
+    min-height: 44px;
+    margin: 0;
+    border-radius: 8px;
+    white-space: normal;
+    overflow-wrap: normal;
+}
+
+@media (max-width: 700px) {
+    .jooim-portfolio-admin .jooim-key-upload .dummyfile {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .jooim-portfolio-admin .jooim-key-upload .dummyfile .input-group-btn > .btn {
+        width: 100%;
+    }
+}

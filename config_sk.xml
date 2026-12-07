@@ -2,7 +2,7 @@
 <module>
     <name>jooim_gpwebpay</name>
     <displayName><![CDATA[Platba kartou]]></displayName>
-    <version><![CDATA[1.00.03]]></version>
+    <version><![CDATA[1.00.04]]></version>
     <description><![CDATA[Prijímajte platby kartou cez GP webpay a spravujte opakované pokusy o platbu a refundácie.]]></description>
     <author><![CDATA[JOO INTERNET MEDIA LTD]]></author>
     <tab><![CDATA[payments_gateways]]></tab>

@@ -5,5 +5,8 @@
       {$gpwebpay_payment_status.label|escape:'html':'UTF-8'}
     </p>
     <p class="gpwebpay-return__message">{$gpwebpay_payment_status.message|escape:'html':'UTF-8'}</p>
+    {if !empty($gpwebpay_repeat_url)}
+      <a class="btn btn-primary" href="{$gpwebpay_repeat_url|escape:'html':'UTF-8'}" rel="noreferrer">{l s='Repeat payment' mod='jooim_gpwebpay'}</a>
+    {/if}
   </section>
 {/if}

@@ -2,7 +2,7 @@
 <module>
   <name>jooim_gpwebpay</name>
   <displayName><![CDATA[Card Payments]]></displayName>
-  <version><![CDATA[1.00.03]]></version>
+  <version><![CDATA[1.00.04]]></version>
   <description><![CDATA[Accept card payments through GP webpay and manage payment retries and refunds.]]></description>
   <author><![CDATA[JOO INTERNET MEDIA LTD]]></author>
   <tab><![CDATA[payments_gateways]]></tab>

@@ -7,13 +7,15 @@ Integrates GP webpay card checkout, signed payment return verification, repeat p
 | | |
 | --- | --- |
 | Module | `jooim_gpwebpay` |
-| Source version | `1.00.02` |
+| Source version | `1.00.04` |
 | Target platforms | PrestaShop 8.x and 9.x; staging validation required |
 | Author | JOO INTERNET MEDIA LTD |
 
 ## Features and scope
 
 Payment controller creates a pending native order/payment request. GpwebpayClient signs provider requests and verifies signed results; validation controller updates stored payment/order status. GpwebpayRepository records transactions/logs. Cron reconciles unfinished payments through web services. Existing SOAP WSDL/XSD files are runtime assets.
+
+After a verified failure, GP webpay offers a retry link on the confirmation page and in the order detail. The module sends the customer the same action by email in Slovak, Czech or English according to the order language. The customer can open the link without a session. Confirming the retry creates a new gateway attempt for the existing order at its recorded amount and currency. It does not duplicate the order or recalculate the cart.
 
 ## Requirements and compatibility
 

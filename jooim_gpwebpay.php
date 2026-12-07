@@ -3,12 +3,15 @@ if (!defined('_PS_VERSION_')) { exit; }
 
 require_once __DIR__.'/classes/GpwebpayClient.php';
 require_once __DIR__.'/classes/GpwebpayRepository.php';
+require_once __DIR__.'/classes/GpwebpayGatewayRequest.php';
+require_once __DIR__.'/classes/GpwebpayRetry.php';
+require_once __DIR__.'/classes/GpwebpayResult.php';
 
 use PrestaShop\PrestaShop\Core\Payment\PaymentOption;
 
 class Jooim_Gpwebpay extends PaymentModule
 {
-    const VERSION = '1.00.03';
+    const VERSION = '1.00.04';
     private $html = '';
 
     public function __construct()
@@ -101,6 +104,9 @@ class Jooim_Gpwebpay extends PaymentModule
 
         $this->context->smarty->assign(array(
             'gpwebpay_payment_status' => $this->getPaymentReturnPresentation($payment),
+            'gpwebpay_repeat_url' => $payment['status'] === 'failed' && $order->module === $this->name
+                && (int) $order->id_shop === (int) $this->context->shop->id
+                ? GpwebpayRetry::link($this->context->link, $this->name, $order) : '',
         ));
 
         return $this->display(__FILE__, 'views/templates/front/payment_return.tpl');
@@ -181,8 +187,8 @@ class Jooim_Gpwebpay extends PaymentModule
         $order = isset($params['order']) ? $params['order'] : null;
         if (!Validate::isLoadedObject($order)) { return ''; }
         $payment = GpwebpayRepository::getByOrderId((int)$order->id);
-        if (!$payment || !in_array($payment['status'], array('failed','pending','created'))) { return ''; }
-        $this->context->smarty->assign(array('repeat_url'=>$this->context->link->getModuleLink($this->name, 'repeat', array('id_order'=>(int)$order->id, 'key'=>$order->secure_key), true)));
+        if (!$payment || $payment['status'] !== 'failed' || $order->module !== $this->name || (int) $order->id_shop !== (int) $this->context->shop->id) { return ''; }
+        $this->context->smarty->assign(array('repeat_url'=>GpwebpayRetry::link($this->context->link, $this->name, $order)));
         return $this->display(__FILE__, 'views/templates/hook/customer_order.tpl');
     }
 
@@ -214,7 +220,7 @@ class Jooim_Gpwebpay extends PaymentModule
             'gpwebpay_admin_message'=>$adminMessage,
             'gpwebpay_refund_action'=>$refundAction.'#jooim-gpwebpay-admin-card',
             'gpwebpay_token'=>Tools::getAdminTokenLite('AdminOrders'),
-            'gpwebpay_repeat_url'=>$this->context->link->getModuleLink($this->name, 'repeat', array('id_order'=>$idOrder, 'key'=>$order->secure_key), true),
+            'gpwebpay_repeat_url'=>GpwebpayRetry::link($this->context->link, $this->name, $order),
             'gpwebpay_refunded_amount_display'=>$this->minorToDisplay($refundedMinor, $currency),
             'gpwebpay_available_refund_display'=>$this->minorToDisplay($availableRefundMinor, $currency),
             'gpwebpay_available_refund_minor'=>$availableRefundMinor,
@@ -533,10 +539,10 @@ class Jooim_Gpwebpay extends PaymentModule
             array('type'=>'text','label'=>$this->l('Merchant number'),'name'=>'DM_GPWEBPAY_MERCHANT_NUMBER','required'=>true),
             array('type'=>'text','label'=>$this->l('Provider code'),'name'=>'DM_GPWEBPAY_PROVIDER','desc'=>$this->l('Provider code for WS operations. ČSOB CZ is usually 0300, ČSOB SK is usually 7500. Verify the exact provider with the bank.')),
             array('type'=>'textarea','label'=>$this->l('Private key PEM'),'name'=>'DM_GPWEBPAY_PRIVATE_KEY','rows'=>8,'cols'=>80,'desc'=>$this->l('Paste gpwebpay-pvk.key content or upload the key file below. Leave empty to keep current value.')),
-            array('type'=>'file','label'=>$this->l('Upload private key PEM file'),'name'=>'DM_GPWEBPAY_PRIVATE_KEY_FILE','desc'=>$this->l('Upload the GP webpay private key file downloaded from the bank or test package. If a file is uploaded, it has priority over the text field.')),
+            array('type'=>'file','label'=>$this->l('Upload private key PEM file'),'name'=>'DM_GPWEBPAY_PRIVATE_KEY_FILE','form_group_class'=>'jooim-key-upload','desc'=>$this->l('Upload the GP webpay private key file downloaded from the bank or test package. If a file is uploaded, it has priority over the text field.')),
             array('type'=>'password','label'=>$this->l('Private key password'),'name'=>'DM_GPWEBPAY_PRIVATE_KEY_PASSWORD','desc'=>$this->l('Leave empty to keep the current saved password. Enter it again only when changing or restoring the private key.')),
             array('type'=>'textarea','label'=>$this->l('GP webpay public key PEM'),'name'=>'DM_GPWEBPAY_PUBLIC_KEY','rows'=>6,'cols'=>80,'desc'=>$this->l('Used to verify DIGEST/DIGEST1 in return responses. Paste the key or upload the public key file below. Leave empty to keep current value.')),
-            array('type'=>'file','label'=>$this->l('Upload GP webpay public key PEM file'),'name'=>'DM_GPWEBPAY_PUBLIC_KEY_FILE','desc'=>$this->l('Upload the GP webpay public key file. If a file is uploaded, it has priority over the text field.')),
+            array('type'=>'file','label'=>$this->l('Upload GP webpay public key PEM file'),'name'=>'DM_GPWEBPAY_PUBLIC_KEY_FILE','form_group_class'=>'jooim-key-upload','desc'=>$this->l('Upload the GP webpay public key file. If a file is uploaded, it has priority over the text field.')),
             array('type'=>'switch','label'=>$this->l('Immediate capture / deposit'),'name'=>'DM_GPWEBPAY_DEPOSIT_FLAG','values'=>array(array('id'=>'dfon','value'=>1,'label'=>$this->l('Yes')),array('id'=>'dfoff','value'=>0,'label'=>$this->l('No')))),
             array('type'=>'text','label'=>$this->l('Allowed currencies'),'name'=>'DM_GPWEBPAY_ALLOWED_CURRENCIES','desc'=>$this->l('Comma separated ISO codes. Empty = all currencies. Example: EUR,CZK')),
             array('type'=>'text','label'=>$this->l('Allowed carriers'),'name'=>'DM_GPWEBPAY_ALLOWED_CARRIERS','desc'=>$this->l('Comma separated carrier IDs. Empty = all carriers.')),
@@ -559,6 +565,11 @@ class Jooim_Gpwebpay extends PaymentModule
     {
         $cron = $this->context->link->getModuleLink($this->name, 'cron', array('token'=>Configuration::get('DM_GPWEBPAY_CRON_TOKEN')), true);
         return '<div class="panel"><h3>'.$this->l('Cron URL').'</h3><p><code>'.htmlspecialchars($cron, ENT_QUOTES, 'UTF-8').'</code></p><p>'.$this->l('Run every 5-15 minutes to reconcile unfinished payments via WS getPaymentStatus.').'</p></div>';
+    }
+
+    public function canRepeatPayment(Order $order)
+    {
+        return $this->active && $this->checkCurrency($order) && $this->checkCarrier($order) && $this->checkTestIp();
     }
 
     public function checkCurrency($cart)

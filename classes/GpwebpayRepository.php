@@ -57,20 +57,56 @@ class GpwebpayRepository
     public static function upsertPayment(array $data)
     {
         $existing = self::getByOrderNumber($data['order_number']);
-        $data['date_upd'] = date('Y-m-d H:i:s');
         if ($existing) {
-            return Db::getInstance()->update('dm_gpwebpay_payment', $data, 'id_dm_gpwebpay_payment='.(int)$existing['id_dm_gpwebpay_payment']);
+            $data['date_upd'] = date('Y-m-d H:i:s');
+            return Db::getInstance()->update('dm_gpwebpay_payment', self::escapeFields($data), 'id_dm_gpwebpay_payment='.(int)$existing['id_dm_gpwebpay_payment']);
         }
-        $data['date_add'] = date('Y-m-d H:i:s');
-        return Db::getInstance()->insert('dm_gpwebpay_payment', $data);
+        return self::insertPayment($data);
     }
+
+    public static function insertPayment(array $data)
+    {
+        if (self::getByOrderNumber($data['order_number'])) {
+            return false;
+        }
+        $data['date_add'] = $data['date_upd'] = date('Y-m-d H:i:s');
+        return Db::getInstance()->insert('dm_gpwebpay_payment', self::escapeFields($data));
+    }
+
+    private static function escapeFields(array $data): array
+    {
+        return array_map(static function ($value) {
+            return is_string($value) ? pSQL($value, true) : $value;
+        }, $data);
+    }
+
+    public static function withOrderLock(int $order, callable $work)
+    {
+        $db = Db::getInstance();
+        $lock = 'jooim_gpwebpay_order_' . $order;
+        if ((int) $db->getValue("SELECT GET_LOCK('$lock', 5)", false) !== 1) {
+            return null;
+        }
+        try {
+            return $work();
+        } finally {
+            $db->getValue("SELECT RELEASE_LOCK('$lock')", false);
+        }
+    }
+
+    public static function retryEmailSent(int $order, int $shop, string $number): bool
+    {
+        return (bool) Db::getInstance()->getValue('SELECT 1 FROM ' . _DB_PREFIX_ . 'dm_gpwebpay_log WHERE id_order=' . $order
+            . ' AND id_shop=' . $shop . ' AND order_number="' . pSQL($number) . '" AND message="Payment retry email sent"', false);
+    }
+
     public static function getByOrderNumber($orderNumber)
     {
-        return Db::getInstance()->getRow('SELECT * FROM `'._DB_PREFIX_.'dm_gpwebpay_payment` WHERE order_number="'.pSQL($orderNumber).'"');
+        return Db::getInstance()->getRow('SELECT * FROM `'._DB_PREFIX_.'dm_gpwebpay_payment` WHERE order_number="'.pSQL($orderNumber).'"', false);
     }
     public static function getByOrderId($idOrder)
     {
-        return Db::getInstance()->getRow('SELECT * FROM `'._DB_PREFIX_.'dm_gpwebpay_payment` WHERE id_order='.(int)$idOrder.' ORDER BY id_dm_gpwebpay_payment DESC');
+        return Db::getInstance()->getRow('SELECT * FROM `'._DB_PREFIX_.'dm_gpwebpay_payment` WHERE id_order='.(int)$idOrder.' ORDER BY id_dm_gpwebpay_payment DESC', false);
     }
     public static function log($level, $message, array $context=array(), $idOrder=null, $orderNumber=null)
     {
@@ -87,8 +123,8 @@ class GpwebpayRepository
     {
         return Db::getInstance()->executeS('SELECT * FROM `'._DB_PREFIX_.'dm_gpwebpay_log` WHERE id_order='.(int)$idOrder.' ORDER BY id_dm_gpwebpay_log DESC LIMIT 50');
     }
-    public static function getPending($limit=20)
+    public static function getPending($limit=20, $shop=0)
     {
-        return Db::getInstance()->executeS('SELECT * FROM `'._DB_PREFIX_.'dm_gpwebpay_payment` WHERE status IN ("created","pending") ORDER BY id_dm_gpwebpay_payment ASC LIMIT '.(int)$limit);
+        return Db::getInstance()->executeS('SELECT * FROM `'._DB_PREFIX_.'dm_gpwebpay_payment` WHERE id_shop='.(int)$shop.' AND status IN ("created","pending") ORDER BY id_dm_gpwebpay_payment ASC LIMIT '.(int)$limit);
     }
 }
